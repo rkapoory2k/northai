@@ -6,11 +6,11 @@ export const WEBINAR = {
   title: "How To Tell Which Ads Will Perform Before You Put Them Live",
   /** Shorter form for buttons, emails and calendar entries. */
   shortTitle: "How To Tell Which Ads Will Perform Before They Go Live",
-  /** Start time in UTC (ISO). Placeholder until the real date is confirmed. */
-  startIso: process.env.NEXT_PUBLIC_WEBINAR_START || "2026-12-10T16:00:00Z",
+  /** Start time in UTC (ISO). */
+  startIso: process.env.NEXT_PUBLIC_WEBINAR_START || "2026-12-17T16:00:00Z", // Thu 17 Dec 2026, 4pm UK (GMT)
   durationMin: Number(process.env.NEXT_PUBLIC_WEBINAR_DURATION_MIN || 60),
   /** Zoom / Meet / Teams link. Shown only on the confirmation page, in calendar invites and emails. */
-  joinUrl: process.env.NEXT_PUBLIC_WEBINAR_JOIN_URL || "",
+  joinUrl: process.env.NEXT_PUBLIC_WEBINAR_JOIN_URL || "https://meet.google.com/xrh-jrjr-nef",
   /** Registration counter is only shown once real registrations reach this number. */
   counterMin: 10,
   /** Optional Vimeo videos: register page hero and the ticket page explainer. */
