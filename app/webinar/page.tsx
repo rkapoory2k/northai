@@ -45,22 +45,9 @@ export default async function WebinarPage() {
           <p className="m-0 max-w-[640px] text-[15px] leading-normal text-pretty text-body sm:text-[17px]">
             From <strong className="text-ink">North AI</strong>, the creative strategy team behind campaigns for brands like Charles Tyrwhitt and Paris Saint-Germain.
           </p>
-          {WEBINAR.heroVimeoId ? (
-            <HeroVideo vimeoId={WEBINAR.heroVimeoId} title={WEBINAR.title} />
-          ) : (
-            <div className="dots-dark relative flex w-full max-w-[640px] flex-col items-center gap-3 overflow-hidden rounded-[24px] bg-ink px-5 py-6 text-white sm:gap-5 sm:px-6 sm:py-10 shadow-[0_30px_70px_-30px_rgba(10,10,10,0.7)]">
-              <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-mint">
-                <span className="size-1.5 animate-pulse rounded-full bg-mint" /> Live training
-              </span>
-              <span className="text-[clamp(28px,4vw,40px)] leading-none font-bold tracking-[-0.03em]">{w.day} {w.date}</span>
-              <span className="font-mono text-[11.5px] tracking-[0.04em] text-white/70 sm:text-[13px] sm:tracking-[0.06em]">{w.uk} UK · {w.est} EST · {w.pst} PST</span>
-              <div className="hidden flex-wrap justify-center gap-2 sm:flex">
-                {["Free", `${WEBINAR.durationMin} minutes`, "Live Q&A", "Online"].map((t) => (
-                  <span key={t} className="rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-[12.5px] text-white/80">{t}</span>
-                ))}
-              </div>
-            </div>
-          )}
+          <div className="w-full max-w-[720px]">
+            <HeroVideo vimeoId={WEBINAR.heroVimeoId} title={WEBINAR.title} wide />
+          </div>
           {cta(true)}
           <Countdown startIso={WEBINAR.startIso} />
           <WhenTable />

@@ -43,9 +43,11 @@ export default async function TicketPage() {
           <span className="font-mono text-[12px] uppercase tracking-[0.14em] text-violet-deep">To receive the invitation</span>
           <h1 className="m-0 text-[clamp(30px,4vw,44px)] leading-[1.05] font-bold tracking-[-0.03em]">Choose your ticket</h1>
           <p className="m-0 max-w-[520px] text-[16px] leading-normal text-body">
-            {WEBINAR.ticketVimeoId ? "Watch this short video, then choose" : "Choose"} how you want to join <strong className="text-ink">{WEBINAR.title}</strong>.
+            Watch this short video, then choose how you want to join <strong className="text-ink">{WEBINAR.title}</strong>.
           </p>
-          {WEBINAR.ticketVimeoId && <HeroVideo vimeoId={WEBINAR.ticketVimeoId} title="Choose your ticket" />}
+          <div className="w-full max-w-[640px]">
+            <HeroVideo vimeoId={WEBINAR.ticketVimeoId} title="Choose your ticket" wide />
+          </div>
           <div className="w-full pt-2">
             <TicketChoice />
           </div>
