@@ -1,4 +1,4 @@
-import { WEBINAR, WEBINAR_ORIGIN, calendarDetails, webinarEnd, webinarStart } from "@/lib/webinar";
+import { CAL_LOCATION, WEBINAR, WEBINAR_ORIGIN, calendarDetails, webinarEnd, webinarStart } from "@/lib/webinar";
 
 const stamp = (d: Date) => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
 const escIcs = (s: string) => s.replace(/\\/g, "\\\\").replace(/;/g, "\;").replace(/,/g, "\\,").replace(/\n/g, "\\n");
@@ -17,7 +17,7 @@ export function GET() {
     `DTEND:${stamp(webinarEnd())}`,
     `SUMMARY:${escIcs(WEBINAR.title)}`,
     `DESCRIPTION:${escIcs(calendarDetails())}`,
-    `LOCATION:${escIcs(WEBINAR.joinUrl || "Online")}`,
+    `LOCATION:${escIcs(CAL_LOCATION)}`,
     `URL:${WEBINAR.joinUrl || WEBINAR_ORIGIN}`,
     "BEGIN:VALARM",
     "TRIGGER:-PT15M",

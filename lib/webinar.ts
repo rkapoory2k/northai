@@ -35,6 +35,8 @@ export const webinarWhen = () => ({
 export function calendarDetails() {
   const w = webinarWhen();
   return [
+    WEBINAR.joinUrl ? `Join on Google Meet: ${WEBINAR.joinUrl}` : "We'll email you the joining link before we go live.",
+    "",
     `Free live training from North AI: ${WEBINAR.title}.`,
     "",
     "What you'll learn:",
@@ -42,17 +44,18 @@ export function calendarDetails() {
     "",
     "Block out the hour and show up 5 minutes early. There's no replay for free tickets.",
     "",
-    WEBINAR.joinUrl ? `Join here: ${WEBINAR.joinUrl}` : "We'll email you the joining link before we go live.",
-    "",
     `${w.longDate} · ${w.uk} UK / ${w.est} EST / ${w.pst} PST`,
   ].join("\n");
 }
 
+/** Calendar "Location": a label, not the link (calendars treat it as an address). The link is in the description. */
+export const CAL_LOCATION = "Google Meet (link in description)";
+
 const stamp = (d: Date) => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
 export function calendarLinks() {
   const s = webinarStart(), e = webinarEnd();
-  const g = new URLSearchParams({ action: "TEMPLATE", text: WEBINAR.title, dates: `${stamp(s)}/${stamp(e)}`, details: calendarDetails(), location: WEBINAR.joinUrl || "Online" });
-  const o = new URLSearchParams({ path: "/calendar/action/compose", rru: "addevent", subject: WEBINAR.title, startdt: s.toISOString(), enddt: e.toISOString(), body: calendarDetails(), location: WEBINAR.joinUrl || "Online" });
+  const g = new URLSearchParams({ action: "TEMPLATE", text: WEBINAR.title, dates: `${stamp(s)}/${stamp(e)}`, details: calendarDetails(), location: CAL_LOCATION });
+  const o = new URLSearchParams({ path: "/calendar/action/compose", rru: "addevent", subject: WEBINAR.title, startdt: s.toISOString(), enddt: e.toISOString(), body: calendarDetails(), location: CAL_LOCATION });
   return {
     google: `https://calendar.google.com/calendar/render?${g}`,
     outlook: `https://outlook.live.com/calendar/0/deeplink/compose?${o}`,
