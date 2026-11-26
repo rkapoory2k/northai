@@ -3,6 +3,7 @@ import { validateLead } from "@/lib/lead";
 import { clientContext, isSameOrigin } from "@/lib/server/request";
 import { stripe } from "@/lib/server/stripe";
 import { CURRENCY, PRICE_CENTS, PRODUCT_NAME } from "@/lib/config";
+import { OFFERS, type OfferId } from "@/lib/offers";
 
 export const runtime = "nodejs";
 
@@ -19,12 +20,15 @@ export async function POST(req: Request) {
   const v = validateLead(body.lead ?? {});
   if (!v.ok) return NextResponse.json({ error: "invalid", errors: v.errors }, { status: 400 });
 
+  const offer = OFFERS[(body.offer as OfferId) in OFFERS ? (body.offer as OfferId) : "strategy"];
+  if (!offer.paid) return NextResponse.json({ error: "invalid offer" }, { status: 400 });
   const ctx = clientContext(req);
   const metadata: Record<string, string> = {};
   const put = (k: string, val: unknown) => {
     const s = cap(val);
     if (s) metadata[k] = s;
   };
+  put("offer", offer.id);
   put("lead_name", v.lead.name);
   put("lead_email", v.lead.email);
   put("lead_phone", v.lead.phone);
@@ -42,7 +46,7 @@ export async function POST(req: Request) {
         amount: PRICE_CENTS,
         currency: CURRENCY,
         automatic_payment_methods: { enabled: true },
-        description: PRODUCT_NAME,
+        description: offer.productName ?? PRODUCT_NAME,
         receipt_email: v.lead.email,
         statement_descriptor_suffix: "2027 STRATEGY",
         metadata,

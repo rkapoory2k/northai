@@ -188,14 +188,14 @@ const elementsOptions: StripeElementsOptions = {
 };
 
 function OrderStep() {
-  const { state, setStep } = useFunnel();
+  const { state, setStep, offer } = useFunnel();
   const fired = useRef(false);
 
   useEffect(() => {
     if (fired.current) return;
     fired.current = true;
-    track("InitiateCheckout", { value: 49, currency: "USD", num_items: 1, content_name: "2027 strategy" }, { server: true, extra: { lead: state.form } });
-  }, [state.form]);
+    track("InitiateCheckout", { value: 49, currency: "USD", num_items: 1, content_name: offer.contentName }, { server: true, extra: { lead: state.form, offer: offer.id } });
+  }, [state.form, offer]);
 
   return (
     <div className="flex flex-col gap-5 px-[26px] pt-7 pb-[30px]">
@@ -207,9 +207,9 @@ function OrderStep() {
         <div className="bg-paper px-[18px] py-3.5 font-mono text-[11px] uppercase tracking-[0.1em] text-body">Order summary</div>
         <div className="flex items-start justify-between gap-4 px-[18px] py-4">
           <div className="flex flex-col gap-2">
-            <span className="text-[17px] font-semibold">{PRODUCT_NAME}</span>
-            {stack.map((it) => (
-              <span key={it.t} className="flex gap-2 text-[14px] text-body"><span className="font-bold text-green">✓</span>{it.t}</span>
+            <span className="text-[17px] font-semibold">{offer.productName ?? PRODUCT_NAME}</span>
+            {(offer.orderItems ?? stack.map((it) => it.t)).map((t) => (
+              <span key={t} className="flex gap-2 text-[14px] text-body"><span className="font-bold text-green">✓</span>{t}</span>
             ))}
           </div>
           <span className="text-[17px] font-bold">$49</span>
@@ -239,7 +239,7 @@ function OrderStep() {
 function PaymentForm() {
   const stripe = useStripe();
   const elements = useElements();
-  const { state, markPaid, clearPaymentError } = useFunnel();
+  const { state, markPaid, clearPaymentError, offer } = useFunnel();
   const [error, setError] = useState<string | undefined>(state.paymentError);
   const [busy, setBusy] = useState(false);
   const [ready, setReady] = useState(false);
@@ -264,7 +264,7 @@ function PaymentForm() {
       const res = await fetch("/api/checkout", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ lead: state.form, attemptId: attemptId.current, sourceUrl: location.href, utm: getAttribution() }),
+        body: JSON.stringify({ lead: state.form, offer: offer.id, attemptId: attemptId.current, sourceUrl: location.href, utm: getAttribution() }),
       });
       const data = await res.json();
       if (!res.ok || !data.clientSecret) throw new Error(data.error || "Payment could not be started.");
@@ -379,6 +379,9 @@ function BookStep() {
         <div className="flex flex-col gap-1">
           <h3 className="m-0 text-[24px] font-bold tracking-[-0.02em]">{offer.confirmTitle(first)}</h3>
           <span className="text-[15px] text-body">{offer.confirmSub}</span>
+          {offer.afterLink && (
+            <a href={offer.afterLink.href} className="mt-1 text-[14px] font-semibold text-violet-deep underline">{offer.afterLink.label}</a>
+          )}
         </div>
       </div>
       <iframe src={src} title="Book your kickoff call" className="block h-[700px] w-full border-0 bg-white" />

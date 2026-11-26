@@ -22,6 +22,8 @@ type Ctx = {
   offer: Offer;
   state: FunnelState;
   openClaim: () => void;
+  /** Open the modal at a given step with known details (e.g. VIP upgrade after webinar registration). */
+  openAt: (step: Step, form?: Lead) => void;
   close: () => void;
   setStep: (s: Step) => void;
   setForm: (f: Lead, leadId?: string) => void;
@@ -111,6 +113,7 @@ export default function FunnelProvider({ offer: offerId = "strategy", children }
       offer,
       state,
       openClaim,
+      openAt: (step, form) => setState((s) => ({ ...s, open: true, step, form: form ?? s.form, paymentError: undefined })),
       close: () => setState((s) => ({ ...s, open: false })),
       setStep: (step) => setState((s) => ({ ...s, step, paymentError: undefined })),
       setForm: (form, leadId) => setState((s) => ({ ...s, form, leadId: leadId ?? s.leadId })),

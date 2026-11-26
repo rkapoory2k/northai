@@ -102,7 +102,7 @@ type TrackExtra = { lead?: { name: string; email: string; phone: string }; [k: s
  * CAPI event via /api/track, sharing one event_id for deduplication.
  */
 export function track(
-  eventName: "Lead" | "InitiateCheckout" | "Purchase" | "Schedule" | "ViewContent",
+  eventName: "Lead" | "InitiateCheckout" | "Purchase" | "Schedule" | "ViewContent" | "CompleteRegistration",
   data: Record<string, unknown>,
   opts: { eventId?: string; server?: boolean; extra?: TrackExtra } = {},
 ) {

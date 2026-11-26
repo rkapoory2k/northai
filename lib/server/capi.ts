@@ -8,7 +8,7 @@ const sha256 = (v: string) => createHash("sha256").update(v).digest("hex");
 const norm = (v: string) => v.trim().toLowerCase();
 
 export type CapiEvent = {
-  eventName: "Lead" | "InitiateCheckout" | "Purchase" | "Schedule" | "ViewContent";
+  eventName: "Lead" | "InitiateCheckout" | "Purchase" | "Schedule" | "ViewContent" | "CompleteRegistration";
   eventId: string;
   sourceUrl?: string;
   ctx: Omit<ClientContext, "referer">;
